@@ -1,0 +1,199 @@
+
+
+We want to develop Linux GUI C++ apps utilizing the Qt framework and need to avoid any JDK licensing.
+
+ 
+
+We can use Qt Creator and Designer IDE which is JDK license free.
+
+We can run Qt IDE on Windows and/or Linux.
+
+We can run Qt IDE on Windows (Win 11) and create and debug/run Linux GUI C++ apps on our Linux distro in WSL.
+
+ 
+
+ 
+
+Some very raw learning material here …..
+
+ 
+
+https://youtu.be/kC3eWRPzeWw?si=Oc7NNQ4SYYsAM-OL (the stuff behind WSL, WSL2, WSLg)
+
+(https://learn.microsoft.com/en-us/windows/wsl/)
+
+ 
+
+“WSLg” is included by default with WSL2 on Windows 11. When you install WSL on Windows 11, the graphical Linux support through WSLg is automatically included and integrated for a seamless experience, allowing you to run Linux GUI applications alongside Windows apps. 
+
+Key features
+
+Default inclusion: WSLg ships with Windows 11 and is installed automatically with the latest version of WSL2.
+Graphical applications: You can run Linux GUI apps directly from the Start Menu, and they will appear as native Windows windows.
+Seamless integration: Applications can access the Windows file system and vice versa, and sound from Linux applications is also supported. 
+ 
+
+https://youtu.be/OoVNt-KJ96w?si=fHYo2If4dckmYxgi (Qt installed on windows 11 and write/run your first GUI program – Like this better, Qt IDE on win11 and App and cross tools on Linux via WSL)
+
+ 
+
+https://youtu.be/G9qBeos8ZIY?si=rhhc0U7cFHFL6VIt (Or of course, can do all on Linux … Qt installed on Linux and write/run your first GUI program)
+
+ 
+
+ 
+
+Developing C++ GUI applications for Linux using Qt Creator on Windows 11 involves a cross-compilation setup, typically achieved through Windows Subsystem for Linux (WSL).
+
+1. Set up WSL and a Linux Distribution:
+
+Enable WSL: Open PowerShell as Administrator and run:
+Code
+
+    wsl --install
+
+Install a Linux Distribution: Install a distribution like Ubuntu from the Microsoft Store.
+Update and Install Essentials: Open your WSL terminal and update packages:
+Code
+
+    sudo apt update && sudo apt upgrade
+    sudo apt install build-essential gdb cmake ninja-build git
+
+2. Install Qt for Linux within WSL:
+
+Download Qt Installer: Go to the official Qt website (qt.io) and download the Linux installer for your desired Qt version.
+Copy to WSL: Copy the downloaded installer to your WSL environment (e.g., using Windows File Explorer and navigating to \\wsl$\Ubuntu\home\<your_username>).
+Run Installer: In your WSL terminal, make the installer executable and run it:
+Code
+
+    chmod +x qt-unified-linux-x64-<version>-online.run
+    ./qt-unified-linux-x64-<version>-online.run
+
+Follow the on-screen instructions, ensuring you select the necessary components for C++ GUI development.
+
+Install X11 libraries (for GUI in WSL):
+Code
+
+    sudo apt install libxcb-xinerama0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 libxcb-shape0 libxcb-sync1 libxcb-util1 libxcb-xfixes0 libxcb-xkb1 libxkbcommon-x11-0
+
+3. Configure Qt Creator on Windows:
+
+Install Qt Creator on Windows: Download and install Qt Creator for Windows from the official website.
+Add WSL Compilers and Debuggers:
+Open Qt Creator on Windows.
+Go to Tools > Options > Kits > Compilers. Add the GCC compiler from your WSL environment (e.g., /usr/bin/gcc or /usr/bin/g++ within WSL).
+Go to Tools > Options > Kits > Debuggers. Add the GDB debugger from your WSL environment (e.g., /usr/bin/gdb within WSL).
+Add a Kit for WSL Development:
+Go to Tools > Options > Kits > Kits.
+Click "Add" and name it (e.g., "WSL Linux GUI").
+Select the Device Type as "Generic Linux Device".
+Select the Compiler and Debugger you added from WSL.
+For the Qt version, you might need to manually add the path to the Qt installation in your WSL environment (e.g., /home/<your_username>/Qt/<version>/gcc_64/bin/qmake).
+4. Create and Build a Project:
+
+ 
+
+Create a New Qt Widgets Application:
+ 
+
+In Qt Creator on Windows, go to File > New File or Project > Application > Qt Widgets Application.
+
+ 
+
+Configure Project:
+ 
+
+Follow the wizard, selecting your "WSL Linux GUI" kit when prompted.
+
+ 
+
+Develop and Build:
+ 
+
+Write your C++ GUI code and design your UI using Qt Designer within Qt Creator. When you build the project, Qt Creator will use the configured WSL compilers and Qt libraries to generate a Linux executable.
+
+ 
+
+Run on WSL:
+ 
+
+You can then run the compiled application within your WSL environment from the WSL terminal. You might need an X server on Windows (like VcXsrv) to display the GUI application running in WSL.
+
+ 
+
+ 
+
+https://youtu.be/0mYaFGC99hU?si=GNy0pW5kTbZ2YE7K (WSLg)
+
+ 
+
+https://github.com/microsoft/wslg (WSLg on github!)
+
+ 
+
+https://youtu.be/5EgV91-f1co?si=76bT-aMXTfCxwfec (GWSL , not sure this is ‘needed’ but it is interesting.)
+
+ 
+
+ 
+
+(Not C++ specific)
+
+Developing Linux GUI applications using Qt Creator on Windows 11 involves leveraging the Windows Subsystem for Linux (WSL) to run a Linux environment, and then using Qt Creator on Windows to develop and deploy to that environment.
+
+1. Set up WSL 2 and a Linux Distribution:
+
+Enable WSL: Open PowerShell as administrator and run:
+Code
+
+  wsl --install
+
+Install a Linux Distribution: Choose a distribution like Ubuntu from the Microsoft Store.
+Update WSL: In an elevated PowerShell, run:
+Code
+
+  wsl --update
+
+Install GPU drivers (for GUI apps): Ensure you have the latest GPU drivers installed from your GPU manufacturer to support Linux GUI apps within WSL.
+2. Install Qt Creator and Qt Libraries on Windows:
+
+Download Qt Online Installer: Obtain the installer from the official Qt website (qt.io).
+Install Qt Creator and Qt Libraries: During installation, select the desired Qt version and ensure Qt Creator and the necessary components (e.g., MinGW compiler for Windows development) are chosen.
+3. Install Qt Libraries and Development Tools within WSL:
+
+Open your WSL Linux distribution: Launch Ubuntu (or your chosen distribution).
+Install Qt development packages: Use your distribution's package manager to install Qt libraries and development tools. For Ubuntu, this typically involves:
+Code
+
+  sudo apt update
+  sudo apt install build-essential qtbase5-dev qtcreator
+
+While you'll primarily use Qt Creator on Windows, installing it in WSL can be useful for certain tasks or if you decide to work directly in Linux later.
+
+4. Configure Qt Creator for Cross-Compilation:
+
+Open Qt Creator on Windows.
+Go to "Tools" > "Options" > "Devices" > "Add...": and add a "Generic Linux Device" pointing to your WSL instance (e.g., using localhost and the appropriate SSH port if you've configured SSH).
+Configure Kits: Create a new "Kit" that combines your WSL Linux device with the appropriate Qt version and a cross-compiler configured for Linux (e.g., a GCC toolchain within WSL). This allows Qt Creator to build your project for the Linux target.
+5. Create and Develop Your Qt Project:
+
+Create a new Qt project in Qt Creator: (e.g., a "Qt Widgets Application").
+Design your UI using Qt Designer: within Qt Creator.
+Write your C++ code: for the application logic.
+6. Build and Run on WSL:
+
+Select your configured Linux Kit: in Qt Creator.
+Build the project: Qt Creator will use the cross-compiler to build your application for Linux.
+Run the project: Qt Creator will deploy the executable to your WSL environment and launch it, displaying the GUI application on your Windows desktop.
+ 
+
+ 
+
+Qt documentation: https://doc.qt.io/
+
+ 
+
+https://youtu.be/cXojtB8vS2E (Qt on windows and basic GUI app)
+
+
+

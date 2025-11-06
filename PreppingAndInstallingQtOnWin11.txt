@@ -1,0 +1,155 @@
+*** On our Win 11 PC, planning to install Qt Creator/Designer ...
+
+
+(1) Prepping our WSL distro BEFORE installing Qt, not sure it's necessary, but just in case:
+
+'Re-installing Ubuntu under WSL (removed our old distros and installing a new one...'
+
+PS C:\Users\wlaba> wsl --install Ubuntu
+A distribution with the supplied name already exists. Use --name to chose a different name.
+Error code: Wsl/InstallDistro/ERROR_ALREADY_EXISTS
+
+PS C:\Users\wlaba> wsl --status
+Default Distribution: Ubuntu-22.04
+Default Version: 2
+PS C:\Users\wlaba> wsl --unregister Ubuntu
+Unregistering.
+The operation completed successfully.
+
+PS C:\Users\wlaba> wsl --list -v
+  NAME                   STATE           VERSION
+* Ubuntu-22.04           Stopped         2
+  docker-desktop         Stopped         2
+  docker-desktop-data    Stopped         2
+PS C:\Users\wlaba> wsl --unregister Ubuntu-22.04
+Unregistering.
+The operation completed successfully.
+
+PS C:\Users\wlaba> wsl --list -v
+  NAME                   STATE           VERSION
+* docker-desktop         Stopped         2
+  docker-desktop-data    Stopped         2
+PS C:\Users\wlaba> wsl --install Ubuntu
+Downloading: Ubuntu
+Installing: Ubuntu
+Distribution successfully installed. It can be launched via 'wsl.exe -d Ubuntu'
+Launching Ubuntu...
+Provisioning the new WSL instance Ubuntu
+This might take a while...
+Create a default Unix user account: wlaba
+Retype new password:	(hidden)
+passwd: password updated successfully
+To run a command as administrator (user "root"), use "sudo <command>".
+See "man sudo_root" for details.
+
+(will now be in your linux distro shell... in this case Ubuntu...)
+
+wlaba@DESKTOP-ORAV2LD:/mnt/c/Users/wlaba$
+
+(check Ubuntu version info in linux shell...)
+
+wlaba@DESKTOP-ORAV2LD:/mnt/c/Users/wlaba$ lsb_release -a
+No LSB modules are available.
+Distributor ID: Ubuntu
+Description:    Ubuntu 24.04.3 LTS
+Release:        24.04
+Codename:       noble
+
+wlaba@DESKTOP-ORAV2LD:/mnt/c/Users/wlaba$ hostnamectl
+ Static hostname: DESKTOP-ORAV2LD
+       Icon name: computer-container
+         Chassis: container ☐
+      Machine ID: 8806e2a6f6ae4e5691dc5627231d8e14
+         Boot ID: c3ccdad1290f4031a29a7668822be659
+  Virtualization: wsl
+Operating System: Ubuntu 24.04.3 LTS
+          Kernel: Linux 6.6.87.2-microsoft-standard-WSL2
+    Architecture: x86-64
+
+wlaba@DESKTOP-ORAV2LD:/mnt/c/Users/wlaba$ cat /etc/os-release
+PRETTY_NAME="Ubuntu 24.04.3 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.3 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+
+(exiting our distro and going back to windows command line...)
+
+wlaba@DESKTOP-ORAV2LD:/mnt/c/Users/wlaba$ exit
+exit
+
+(dockers container became our default distro, so changed it to our Ubuntu...)
+(asterisk '*' indicates the default...)
+
+PS C:\Users\wlaba> wsl --list -v
+  NAME                   STATE           VERSION
+* docker-desktop         Stopped         2
+  Ubuntu                 Running         2
+  docker-desktop-data    Stopped         2
+PS C:\Users\wlaba> wsl --status
+Default Distribution: docker-desktop
+Default Version: 2
+
+PS C:\Users\wlaba> wsl --set-default Ubuntu
+The operation completed successfully.
+
+PS C:\Users\wlaba> wsl --list -v
+  NAME                   STATE           VERSION
+* Ubuntu                 Stopped         2
+  docker-desktop         Stopped         2
+  docker-desktop-data    Stopped         2
+  
+PS C:\Users\wlaba> wsl --status
+Default Distribution: Ubuntu
+Default Version: 2
+
+(launch our Ubuntu distro again...)
+
+PS C:\Users\wlaba> wsl -d Ubuntu
+To run a command as administrator (user "root"), use "sudo <command>".
+See "man sudo_root" for details.
+
+(note after 'exit' from distro, it stays 'Running' until we use '--terminate <distro>' or '--shutdown' to stop it...)
+
+wlaba@DESKTOP-ORAV2LD:/mnt/c/Users/wlaba$ exit
+logout
+PS C:\Users\wlaba> wsl --list -v
+  NAME                   STATE           VERSION
+* Ubuntu                 Running         2
+  docker-desktop         Stopped         2
+  docker-desktop-data    Stopped         2
+  
+(Okay, let's go install Qt on our Win 11 PC now...)
+
+
+(2) Install Qt on our Win 11 PC:
+
+	Qt documentation: https://doc.qt.io/
+
+	https://www.qt.io/download-open-source	(Qt for open source development)
+	
+	https://www.qt.io/download-qt-installer-oss (download Qt for open source development)
+	
+		downloaded file: "qt-online-installer-windows-x64-4.10.0.exe" 
+		links to Learn Qt (https://www.qt.io/academy/course-catalog),
+		Forum (https://forum.qt.io), 
+		and Blog (https://www.qt.io/blog)
+	
+	https://youtu.be/cXojtB8vS2E?si=mQDAIWoSy0MsodbK (1. qtCrashCourse video)
+	
+	https://youtu.be/OoVNt-KJ96w?si=LWMx2qFCWWsvIzlK (2. How to install Qt Creator on windows 11 video)
+	
+	https://youtu.be/G9qBeos8ZIY?si=KJPrrJSm3JQ8Qs_j (3. How to create your first Qt Program on Ubuntu linux)
+	
+	
+	
+	
+	
